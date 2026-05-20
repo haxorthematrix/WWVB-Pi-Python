@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wwvb-pi-python"
+version = "0.1.0"
+description = "Raspberry Pi WWVB / JJY low-frequency time-code transmitter"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Larry Pesce", email = "larry.pesce@gmail.com" }]
+keywords = ["wwvb", "jjy", "raspberry-pi", "radio-clock", "atomic-clock", "60khz", "40khz"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications :: Ham Radio",
+    "Topic :: System :: Hardware",
+]
+
+[project.optional-dependencies]
+pi      = ["pigpio>=1.78", "RPi.GPIO>=0.7.1"]
+gps     = ["pyserial>=3.5", "pynmea2>=1.19"]
+dev     = ["pytest>=7.4"]
+
+[project.scripts]
+wwvb-pi = "wwvb_pi.cli:main"
+
+[project.urls]
+Homepage  = "https://github.com/larrypesce/WWVB-Pi-Python"
+Inspired-By = "https://github.com/micooke/wwvb_jjy"
+
+[tool.setuptools.packages.find]
+include = ["wwvb_pi*"]
